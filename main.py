@@ -24,7 +24,7 @@ def validar_mascara(mascara: str):
             if valor < 0 or valor > 255:
                 return False
 
-        bits = ''.join(format(int(o), "08b") for o in octetos)
+        bits = ''.join(format(int(i), "08b") for i in octetos)
         if '01' in bits:
             return False
         return True 
@@ -61,7 +61,7 @@ if (validar_endereco_ip(ip) and validar_mascara(netmask)):
         mascara_prefixo = int(netmask[1:])
         st.text("Máscara em prefixo: /" + str(mascara_prefixo))
     else:
-        mascara_prefixo = sum(bin(int(o)).count("1") for o in netmask.split("."))
+        mascara_prefixo = sum(bin(int(i)).count("1") for i in netmask.split("."))
         st.text("Máscara em prefixo: /" + str(mascara_prefixo))
 
     #Máscara em decimal
@@ -70,12 +70,12 @@ if (validar_endereco_ip(ip) and validar_mascara(netmask)):
         bits = "1" * int(netmask[1:]) + "0" * (32 - int(netmask[1:]))
         mascara_decimal = ".".join(str(int(bits[i:i+8], 2)) for i in range(0, 32, 8))
     else:
-        mascara_decimal = ".".join(str(int(o)) for o in netmask.split("."))
+        mascara_decimal = ".".join(str(int(i)) for i in netmask.split("."))
         st.text("Máscara em decimal: " + mascara_decimal)
     netmask = mascara_decimal  # Atualiza a variável netmask para o formato decimal
 
     #Máscara em binário
-    mascara_binario = ".".join(format(int(o), "08b") for o in netmask.split("."))
+    mascara_binario = ".".join(format(int(i), "08b") for i in netmask.split("."))
     st.text("Máscara em binário: " + mascara_binario)
 
     #Endereço de rede
