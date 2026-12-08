@@ -15,7 +15,7 @@ Requisito: Docker instalado.
 A imagem está publicada no Docker Hub, então não é preciso baixar o código:
 
 ```bash
-docker run -p 8501:8501 rbrittes/t4redes-roberto-saulo:latest
+docker run -p 8501:8501 rbrittes/t4redes-roberto-saulo:1.0
 ```
 
 Depois, acesse `http://localhost:8501`.
