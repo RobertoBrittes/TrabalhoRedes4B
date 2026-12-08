@@ -63,7 +63,7 @@ if (validar_endereco_ip(ip) and validar_mascara(netmask)):
         mascara_prefixo = sum(bin(int(i)).count("1") for i in netmask.split("."))
     prefixo = mascara_prefixo
     st.text("Máscara em prefixo: /" + str(mascara_prefixo))
-    
+
     #Máscara em decimal
     if netmask.startswith("/"):
         prefixo = int(netmask[1:])
@@ -71,7 +71,7 @@ if (validar_endereco_ip(ip) and validar_mascara(netmask)):
         mascara_decimal = ".".join(str(int(bits[i:i+8], 2)) for i in range(0, 32, 8))
     else:
         mascara_decimal = ".".join(str(int(i)) for i in netmask.split("."))
-        st.text("Máscara em decimal: " + mascara_decimal)
+    st.text("Máscara em decimal: " + mascara_decimal)
     netmask = mascara_decimal  # Atualiza a variável netmask para o formato decimal
 
     #Máscara em binário
