@@ -2,7 +2,7 @@
 
 Trabalho de **Redes de Computadores** (4º bimestre)
 
-**Autores:**
+**Alunos:**
 - Roberto Brittes Gebauer
 - Saulo Gabriel dos Santos Souza
 
