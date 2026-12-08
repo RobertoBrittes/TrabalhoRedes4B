@@ -59,11 +59,11 @@ if (validar_endereco_ip(ip) and validar_mascara(netmask)):
     #Máscara em prefixo
     if netmask.startswith("/"):
         mascara_prefixo = int(netmask[1:])
-        st.text("Máscara em prefixo: /" + str(mascara_prefixo))
     else:
         mascara_prefixo = sum(bin(int(i)).count("1") for i in netmask.split("."))
-        st.text("Máscara em prefixo: /" + str(mascara_prefixo))
-
+    prefixo = mascara_prefixo
+    st.text("Máscara em prefixo: /" + str(mascara_prefixo))
+    
     #Máscara em decimal
     if netmask.startswith("/"):
         bits = "1" * int(netmask[1:]) + "0" * (32 - int(netmask[1:]))
